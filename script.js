@@ -26,19 +26,37 @@ async function getWeather() {
     const temp = wData.current_weather.temperature;
     const wind = wData.current_weather.windspeed;
 
+    // build query
     const query = encodeURIComponent(`${city} landmark`);
 
-    // ⭐ DO NOT FETCH — directly use img src
-    const imageURL = `https://source.unsplash.com/800x500/?${query}`;
+    // PRIMARY IMAGE — Unsplash source
+    let imageURL = `https://source.unsplash.com/800x500/?${query}`;
 
-    document.getElementById("card").innerHTML = `
-      <h2>${city}</h2>
-      <p>🌡 Temperature: <b>${temp}°C</b></p>
-      <p>💨 Wind Speed: <b>${wind} km/h</b></p>
+    // FALLBACK — Picsum (always works)
+    const fallbackURL = "https://picsum.photos/800/500";
 
-      <img src="${imageURL}"
-        style="width:320px;height:auto;border-radius:12px;display:block;margin-top:10px;">
-    `;
+    // Try loading the image before showing it
+    const testImg = new Image();
+    testImg.onload = function () {
+      document.getElementById("card").innerHTML = `
+        <h2>${city}</h2>
+        <p>🌡 Temperature: <b>${temp}°C</b></p>
+        <p>💨 Wind Speed: <b>${wind} km/h</b></p>
+        <img src="${imageURL}" style="width:320px;border-radius:12px;margin-top:10px;">
+      `;
+    };
+
+    testImg.onerror = function () {
+      document.getElementById("card").innerHTML = `
+        <h2>${city}</h2>
+        <p>🌡 Temperature: <b>${temp}°C</b></p>
+        <p>💨 Wind Speed: <b>${wind} km/h</b></p>
+        <img src="${fallbackURL}" style="width:320px;border-radius:12px;margin-top:10px;">
+      `;
+    };
+
+    testImg.src = imageURL;
+
   } catch (err) {
     console.error(err);
     document.getElementById("card").innerHTML =
