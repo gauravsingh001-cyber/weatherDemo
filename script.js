@@ -36,7 +36,7 @@ async function getWeather() {
 
     // Encode city for URL safety
     const query = encodeURIComponent(`${city} landmark`);
-    const imageURL = `https://source.unsplash.com/600x400/?${query}`;
+    const imageURL = `https://commons.wikimedia.org/wiki/Special:FilePath/${query}.jpg`;
 
     document.getElementById("card").innerHTML = `
       <h2>${city}</h2>
