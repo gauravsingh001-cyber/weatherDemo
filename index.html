@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Weather Finder</title>
+  <style>
+    body { font-family: Arial; text-align:center; margin-top:40px; }
+    input,button { padding:10px; margin:5px; }
+    #card{
+      margin-top:20px;
+      padding:20px;
+      display:inline-block;
+      border-radius:10px;
+      box-shadow:0 0 10px gray;
+    }
+    img{
+      width:300px;
+      border-radius:10px;
+      margin-top:10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>🌤 Weather Finder</h2>
+
+  <input id="lat" placeholder="Latitude">
+  <input id="lon" placeholder="Longitude">
+  <br>
+  <button onclick="getWeather()">Get Weather</button>
+
+  <div id="card"></div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
